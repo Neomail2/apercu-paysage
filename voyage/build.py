@@ -35,7 +35,7 @@ def render(raw):
         ]
     }
     left = re.sub(r'  <canvas id="scene".*?  <main>', '  <main>', left, flags=re.S)
-    left = left.replace(' class="sans-voyage"', ' data-version="5"')
+    left = left.replace(' class="sans-voyage"', ' data-version="6"')
     left = left.replace('<picture class="photo">', '<div class="photo"><picture>', 1)
     cloud = f'<img class="nuage" src="{data["nuages"]}" width="1024" height="512" alt="" aria-hidden="true">'
     left = left.replace('</picture>', '</picture>'+cloud+'</div>', 1)
