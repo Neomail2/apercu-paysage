@@ -31,6 +31,8 @@ jobs:
           mkdir "$RUNNER_TEMP/_site"
           tar -xf "$RUNNER_TEMP/site.tar" -C "$RUNNER_TEMP/_site"
           rm -f "$RUNNER_TEMP/site.tar"
+      - name: Appliquer la mise en page du voyage
+        run: python3 -I voyage/build.py "$RUNNER_TEMP/_site"
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: ${{ runner.temp }}/_site
